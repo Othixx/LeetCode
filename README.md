@@ -1417,7 +1417,9 @@ a, b = res
 print(a + b) # 8
 ```
 
-## 0.2 Python 字符串切片
+## 0.2 Python 字符串
+
+### 0.2.1 Python 字符串切片
 
 这个其实有点像JS字符串中的`slice()`方法，但是，在Python中我们还可以指定步长，还可以倒着来取。
 
@@ -1429,6 +1431,43 @@ print(str[0:3]) # "hel"
 print(str[0:3:2]) # "hl"
 print(str[::-1]) # "olleh"，这个方法也常用来反转字符串，请注意由于会开辟新空间，因此时空复杂度都是O(n)的。
 ```
+
+### 0.2.2 Python 取字符串的某一位
+
+这个很简单，如果字符串是`str`，那么我们就可以用`str[i]`来取它的第i位字符。
+
+### 0.2.3 Python 字符串拼接
+
+我们直接用`+`运算符就可以拼接字符串了。例如：
+
+```python
+str1 = "hello"
+str2 = "world"
+print(str1 + str2) # "helloworld"
+```
+
+### 0.2.4 Python 修改字符串的某一位
+
+在Python中，字符串是不可变的（immutable），因此我们不能直接修改字符串的某一位字符。如果需要修改，可以通过转列表，再join的方式去实现：
+
+```python
+s = "abcde"
+lst = list(s)
+lst[2] = 'x'
+s = ''.join(lst)
+print(s)  # abxde
+```
+
+或者，我们也可以使用切片拼接：
+
+```python
+s = "abcde"
+# 把下标 2 改成 x
+s = s[:2] + 'x' + s[3:]
+print(s)
+```
+
+需要注意，无论是JS，还是Python，都没有办法在$O(1)$的时间内修改字符串的某一位字符。必须要$O(n)$的量级修改。
 
 ## 0.3 Python for循环
 
@@ -1807,6 +1846,32 @@ outer()
 
 1. 只读取外层变量，不用写 `nonlocal`；
 2. 如果要**修改外层函数里的变量**（赋值、+= 这类），不加 `nonlocal` 会被当成内部局部变量，直接报错；
+
+## 0.18 Python 三目运算符
+
+```python
+res = 真值 if 条件 else 假值
+```
+
+举例：
+
+```python
+a = 10
+b = 20
+c = a if a > b else b
+print(c)  # 输出: 20
+```
+
+## 0.19 Python ASCII 码
+
+在Python中，我们可以使用`ord()`函数来获取一个字符的ASCII码，使用`chr()`函数来将一个ASCII码转换为对应的字符。下面是一些简单的例子：
+
+```python
+print(ord('A'))   # 65
+print(ord('a'))   # 97
+print(chr(65))    # 'A'
+print(chr(97))    # 'a'
+```
 
 # 1. 哈希表与字符串、数组、双指针、滑动窗口、前缀和、差分
 
@@ -3345,6 +3410,12 @@ var restoreMatrix = function (rowSum, colSum) {
 ![alt text](image-173.png)
 
 ![alt text](image-174.png)
+
+## 8.12 LeetCode 4132 重新排列有效前缀和
+
+本题20261206首刷，是20261205双周赛的竞赛题，是一道十分巧妙的构造题。甚至你还可以让它有更好的优化。目前我没有去研究它的优化做法，只学会了$O(nlogn)$的排序做法。
+
+![alt text](image-184.png)
 
 # 9 技巧题、数学题
 
