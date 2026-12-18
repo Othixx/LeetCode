@@ -2972,6 +2972,8 @@ int binarySearch(vector<int>& nums, int target) {
 
 ### 5.1.1 LeetCode 34 题带来的启示
 
+本题在20261218三刷时，已经解决。
+
 **二分查找，本质上需要牢记区间的定义！区间内的数（下标）都是还未确定与 target 的大小关系的，有的是 < target，有的是 ≥ target；区间外的数（下标）都是确定与 target 的大小关系的。**
 
 ![alt text](image-18.png)
