@@ -3088,6 +3088,8 @@ var lowestCommonAncestor = function (root, p, q) {
 }
 ```
 
+20261223三刷了，我认为上面的解法有些反直觉，可以再学习。我个人已经可以使用直觉上的两个list的解法做出来。
+
 ## 平衡二叉树（AVL树）
 
 关于AVL树，一颗树是平衡的话，我们需要能够手撕RR、LL、RL、LR四种旋转方式。
