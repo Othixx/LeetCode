@@ -3152,6 +3152,8 @@ long long ans = 0;    // 存储答案
 
 但是实际上，这个题我在20261026二刷的时候发现，官方给的两个题解其实都不满足复杂度要求，至于怎么做还有待后续思考，建堆还是远远不够的。
 
+这道题在20261225三刷，本次使用了O(n)的快速选择算法，但是该算法我认为难以想到，建议在面试前直接背诵。我们直接去看灵神的解法即可：https://leetcode.cn/problems/kth-largest-element-in-an-array/solutions/3799769/on-kuai-su-xuan-ze-suan-fa-pythonjavaccg-lh7c/
+
 ## 6.3 Leetcode 295 数据流中的中位数
 
 本题的核心思想也是用堆。这是一道Leetcode困难题，需要将时间复杂度降至`O(logn)`。注意以下两点结论：
