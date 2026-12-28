@@ -1764,6 +1764,7 @@ res = heapq.heapreplace(heap, x)
 
 - 需要注意的是，Python只有小顶堆，没有大顶堆。如果想要模拟大顶堆，只需要在元素上取负数即可。
 - 另外，Python中没有堆的数据结构，**底层它永远就是一个普通 list，只是这个 list 满足堆的存储规则，我们把它叫 “堆”。heapq 不会创造一个新的特殊类型对象。**
+- 另外请注意，LeetCode平台需要手动导入heapq。
 
 ## 0.12 Python 模板字符串
 
@@ -1958,6 +1959,14 @@ print(random.uniform(0, 100))
 ```
 
 在LeetCode平台中，可以不用导入random模块。
+
+## 0.23 Python 队列
+
+在Python中，我们可以使用`collections`模块中的`deque`类来实现队列。
+
+`from collections import deque`
+
+![alt text](image-191.png)
 
 # 1. 哈希表与字符串、数组、双指针、滑动窗口、前缀和、差分
 
@@ -3275,7 +3284,31 @@ while (minQueue.size() > 0) {
 
 这道题是一道经典的单调队列题。单调队列的特点是，队列中的元素是单调递增或者单调递减的。这样子，我们可以在O(1)的时间复杂度内找到队列中的最大值或者最小值。
 
-这道题20240714首刷，20250407二刷，还是不会做，非常经典，三刷还是应该再做一做。
+这道题20240714首刷，20250407二刷，20261228三刷，还是不会做，非常经典。我们直接看图片题解和代码：
+
+![alt text](image-190.png)
+
+```python
+class Solution:
+    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
+        n = len(nums)
+        ans = [0] * (n - k + 1)
+        q = deque()
+
+        for i in range(n):
+            while q and nums[q[-1]] <= nums[i]:
+                q.pop() # 当前存入的元素，必须是最大的
+            q.append(i) # 存下标
+
+            # 窗口已经不包含左边了，需要出去
+            left = i - k + 1
+            if q[0] < left:
+                q.popleft()
+
+            if left >= 0:
+                ans[left] = nums[q[0]]
+        return ans
+```
 
 ### 6.5.2 LeetCode 1438 绝对差不超过限制的最长连续子数组
 
